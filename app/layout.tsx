@@ -1,87 +1,39 @@
 import type React from "react"
-import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { IBM_Plex_Sans } from "next/font/google"
+import { BlueprintField } from "@/components/blueprint-field"
+import { profile, SITE_URL, socials } from "@/lib/content"
 import "./globals.css"
 
-const inter = Inter({
+const plex = IBM_Plex_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-plex",
 })
 
+const title = `${profile.name}, ${profile.jobTitle} of ${profile.company}`
+
 export const metadata: Metadata = {
-  title: "Vishwanath Koliwad - CEO & Founder | SASA Engineering | AI-Powered Construction Analytics",
-  description: "Visionary CEO & Founder of SASA Engineering driving digital transformation in construction through AI-powered analytics, sustainable innovation, and strategic partnerships. Expert in structural engineering and technology leadership.",
-  keywords: [
-    "Vishwanath Koliwad",
-    "CEO",
-    "Founder",
-    "SASA Engineering",
-    "Structural Analytics",
-    "AI Construction",
-    "Smart Architecture",
-    "Engineering Leadership",
-    "Technology Innovation",
-    "Sustainable Construction",
-    "Event Union",
-    "Computer Science Engineering",
-    "Hubli Karnataka",
-    "Construction Technology",
-    "Digital Transformation"
-  ],
-  authors: [{ name: "Vishwanath Koliwad" }],
-  creator: "Vishwanath Koliwad",
-  publisher: "SASA Engineering",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  metadataBase: new URL("https://sasa.engineer"),
-  alternates: {
-    canonical: "https://sasa.engineer",
-  },
-  openGraph: {
-    title: "Vishwanath Koliwad - CEO & Founder | SASA Engineering",
-    description: "Visionary CEO & Founder driving digital transformation in construction through AI-powered analytics, sustainable innovation, and strategic partnerships.",
-    url: "https://sasa.engineer",
-    siteName: "SASA Engineering",
-    images: [
-      {
-        url: "/professional-ceo-headshot-of-indian-businessman-in.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Vishwanath Koliwad - CEO & Founder of SASA Engineering",
-      },
+  metadataBase: new URL(SITE_URL),
+  title,
+  description: profile.description,
+  authors: [{ name: profile.name }],
+  alternates: { canonical: "/" },
+  openGraph: { title, description: profile.description, url: "/", siteName: profile.name, locale: "en_IN", type: "profile" },
+  twitter: { card: "summary_large_image", title, description: profile.description },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
     ],
-    locale: "en_US",
-    type: "website",
+    apple: "/apple-touch-icon.png",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Vishwanath Koliwad - CEO & Founder | SASA Engineering",
-    description: "Visionary CEO & Founder driving digital transformation in construction through AI-powered analytics, sustainable innovation, and strategic partnerships.",
-    images: ["/professional-ceo-headshot-of-indian-businessman-in.jpg"],
-    creator: "@vishwanathkoliwad",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    nocache: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: false,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  verification: {
-    google: "your-google-verification-code",
-    yandex: "your-yandex-verification-code",
-    yahoo: "your-yahoo-verification-code",
-  },
+  manifest: "/site.webmanifest",
+}
+
+export const viewport: Viewport = {
+  themeColor: "#060A17",
 }
 
 export default function RootLayout({
@@ -92,68 +44,18 @@ export default function RootLayout({
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Vishwanath Koliwad",
-    "jobTitle": "CEO & Founder",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "SASA Engineering",
-      "url": "https://sasa.engineer",
-      "description": "Smart Architecture & Structural Analytics - AI-powered construction technology"
-    },
-    "description": "Visionary CEO & Founder driving digital transformation in construction through AI-powered analytics, sustainable innovation, and strategic partnerships.",
-    "url": "https://sasa.engineer",
-    "sameAs": [
-      "https://www.linkedin.com/in/vishwanath-koliwad/",
-      "https://github.com/VK-10-9",
-      "https://vk.vishwadev.tech/"
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Hubli",
-      "addressRegion": "Karnataka",
-      "addressCountry": "India"
-    },
-    "alumniOf": [
-      {
-        "@type": "EducationalOrganization",
-        "name": "KLE Institute of Technology"
-      },
-      {
-        "@type": "EducationalOrganization",
-        "name": "Sri Chaitanya Hubli"
-      }
-    ],
-    "knowsAbout": [
-      "Structural Engineering",
-      "AI & Machine Learning",
-      "Construction Technology",
-      "Computer Science",
-      "Business Leadership",
-      "Sustainable Innovation",
-      "Event Management"
-    ],
-    "hasOccupation": [
-      {
-        "@type": "Occupation",
-        "name": "Chief Executive Officer",
-        "occupationLocation": {
-          "@type": "Organization",
-          "name": "SASA Engineering"
-        }
-      },
-      {
-        "@type": "Occupation",
-        "name": "Co-Founder",
-        "occupationLocation": {
-          "@type": "Organization",
-          "name": "Event Union"
-        }
-      }
-    ]
+    name: profile.name,
+    jobTitle: profile.jobTitle,
+    description: profile.description,
+    url: SITE_URL,
+    worksFor: { "@type": "Organization", name: profile.company, url: "https://sasa.engineer" },
+    affiliation: { "@type": "CollegeOrUniversity", name: "KLE Institute of Technology" },
+    address: { "@type": "PostalAddress", addressLocality: "Hubballi", addressRegion: "Karnataka", addressCountry: "IN" },
+    sameAs: socials.map(({ url }) => url),
   }
 
   return (
-    <html lang="en" className={`${inter.variable}`}>
+    <html lang="en" className={plex.variable}>
       <head>
         <script
           type="application/ld+json"
@@ -161,15 +63,11 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData),
           }}
         />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="msapplication-TileColor" content="#000000" />
       </head>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <BlueprintField />
+        {children}
+      </body>
     </html>
   )
 }
